@@ -130,6 +130,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
     }
 
     /* Custom Scrollbar */
@@ -822,7 +823,7 @@
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="text-2xl shrink-0">${d.emoji}</span>
-                  <span class="font-semibold text-sm sm:text-base text-white truncate">${d.name}</span>
+                  <span class="font-semibold text-sm sm:text-base text-white leading-snug break-words">${d.name}</span>
                 </div>
                 <div class="w-5 h-5 shrink-0 rounded-full border-2 ${isSelected ? 'border-cyan-400 bg-cyan-400 text-slate-950' : 'border-slate-500'} flex items-center justify-center text-xs font-extrabold transition">
                   ${isSelected ? '✓' : ''}
@@ -860,11 +861,11 @@
           return `
             <div
               onclick="toggleNonAlcohol('${d.id}')"
-              class="drink-card ${isSelected ? 'selected' : ''} rounded-2xl p-3 cursor-pointer select-none flex items-center justify-between gap-2"
+              class="drink-card ${isSelected ? 'selected' : ''} rounded-2xl p-2.5 sm:p-3 cursor-pointer select-none flex items-center justify-between gap-2"
             >
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-xl shrink-0">${d.emoji}</span>
-                <span class="font-medium text-sm text-white truncate">${d.name}</span>
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-lg sm:text-xl shrink-0">${d.emoji}</span>
+                <span class="font-medium text-[13px] sm:text-sm text-white leading-snug break-words">${d.name}</span>
               </div>
               <div class="w-5 h-5 shrink-0 rounded-full border-2 ${isSelected ? 'border-cyan-400 bg-cyan-400 text-slate-950' : 'border-slate-500'} flex items-center justify-center text-xs font-extrabold transition">
                 ${isSelected ? '✓' : ''}
@@ -876,7 +877,7 @@
         return `
           <div>
             <h3 class="text-xs uppercase tracking-wider font-bold text-cyan-300/90 mb-2.5">${cat.title}</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${cardsHtml}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">${cardsHtml}</div>
           </div>
         `;
       }).join('');
