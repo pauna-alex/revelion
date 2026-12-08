@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revelion la Munte 🏔️🥂 - Ce bem și ce ronțăim?</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060b19',
+              900: '#0b132b',
+              800: '#131f3d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Winter Glassmorphism & Animations */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #16294a 0%, #0b132b 45%, #060b19 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f8fafc;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .drink-card {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1.5px solid rgba(148, 163, 184, 0.16);
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .drink-card:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(148, 163, 184, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .drink-card.selected {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: #22d3ee;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.18);
+    }
+
+    .drink-card.selected-gold {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: #fbbf24;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.18);
+    }
+
+    .chip-btn {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    .chip-btn.selected {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+    }
+
+    /* Step entrance animation */
+    .step-fade {
+      animation: fadeSlideUp 0.32s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle Snowfall Canvas */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #snow-canvas {
+      z-index: 0;
+    }
+
+    #confetti-canvas {
+      z-index: 50;
+    }
+
+    /* Sticky Mobile Bottom Nav */
+    .sticky-nav {
+      background: rgba(6, 11, 25, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060b19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Background Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Confetti Canvas for Success Screen -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-400/40 text-cyan-100 text-sm font-medium shadow-2xl transition-all">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Mesaj</span>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-start px-3.5 sm:px-4 pt-6 pb-28 sm:pt-10 sm:pb-32">
+
+    <!-- Header -->
+    <header class="w-full max-w-2xl text-center mb-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-3">
+        <span>❄️</span>
+        <span>Cabana de Revelion</span>
+        <span>✨</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Revelion la Munte <span class="inline-block">🏔️🥂</span>
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-300">
+        Ce bem și ce ronțăim? Alege-ți preferințele ca să facem lista de cumpărături la fix.
+      </p>
+    </header>
+
+    <!-- Main Glass Card -->
+    <main id="app-card" class="w-full max-w-2xl glass-panel rounded-3xl p-5 sm:p-8">
+
+      <!-- Progress Bar Section -->
+      <div id="progress-wrapper" class="mb-7">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-slate-300 mb-2.5">
+          <span id="step-label" class="text-cyan-300 font-semibold">Pasul 1 din 6 • Salut! Cine ești?</span>
+          <span id="step-percent" class="text-amber-300 font-semibold">17%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/60">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 transition-all duration-300 ease-out" style="width: 17%;"></div>
+        </div>
+        <!-- Mini step dots -->
+        <div class="grid grid-cols-6 gap-2 mt-3">
+          <button type="button" onclick="tryJumpToStep(1)" class="step-dot h-1.5 rounded-full bg-cyan-400 transition-all" aria-label="Pasul 1"></button>
+          <button type="button" onclick="tryJumpToStep(2)" class="step-dot h-1.5 rounded-full bg-slate-700 transition-all" aria-label="Pasul 2"></button>
+          <button type="button" onclick="tryJumpToStep(3)" class="step-dot h-1.5 rounded-full bg-slate-700 transition-all" aria-label="Pasul 3"></button>
+          <button type="button" onclick="tryJumpToStep(4)" class="step-dot h-1.5 rounded-full bg-slate-700 transition-all" aria-label="Pasul 4"></button>
+          <button type="button" onclick="tryJumpToStep(5)" class="step-dot h-1.5 rounded-full bg-slate-700 transition-all" aria-label="Pasul 5"></button>
+          <button type="button" onclick="tryJumpToStep(6)" class="step-dot h-1.5 rounded-full bg-slate-700 transition-all" aria-label="Pasul 6"></button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 1: NUME ==================== -->
+      <section id="step-1" class="step-section step-fade">
+        <div class="text-center sm:text-left mb-6">
+          <div class="text-4xl mb-2">👋</div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Salut! Cine ești?</h2>
+          <p class="text-sm text-slate-300 mt-1">Scrie numele sau porecla ta ca să știm a cui e lista pentru cabană.</p>
+        </div>
+
+        <div class="space-y-3">
+          <label for="user-name" class="block text-sm font-medium text-slate-200">
+            Nume / Poreclă <span class="text-amber-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="user-name"
+            autocomplete="name"
+            placeholder="ex: Alex, Andreea, Băiatu' cu șprițul..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-slate-600/70 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 text-base transition"
+          />
+          <p id="name-error" class="hidden text-sm text-rose-400 font-medium flex items-center gap-1.5">
+            <span>⚠️</span> Te rog să scrii numele tău înainte să mergi mai departe.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2: ALCOOLICE ==================== -->
+      <section id="step-2" class="step-section hidden step-fade">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>🍾</span> Ce bem? (Alcool)
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Alege tot ce vrei să bei. Când bifezi o băutură, ne poți scrie și <span class="text-amber-300 font-medium">ce brand preferi</span>.
+            </p>
+          </div>
+          <span id="badge-alcohol" class="shrink-0 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold">
+            0 alese
+          </span>
+        </div>
+
+        <!-- Alcohol Categories Container (populated by JS) -->
+        <div id="alcohol-grid" class="space-y-6"></div>
+
+        <!-- Custom Alcohol Card -->
+        <div class="mt-6">
+          <div class="text-xs uppercase tracking-wider font-bold text-amber-300/90 mb-2.5 flex items-center gap-1.5">
+            <span>✨</span> Nu e în listă? Scrie alte variante
+          </div>
+          <div
+            id="other-alcohol-card"
+            onclick="toggleOtherAlcohol()"
+            class="drink-card rounded-2xl p-4 cursor-pointer select-none"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">📝</span>
+                <div>
+                  <div class="font-semibold text-white">Altă băutură alcoolică</div>
+                  <div class="text-xs text-slate-400">Apasă aici ca să scrii ce altă băutură și brand preferi</div>
+                </div>
+              </div>
+              <div id="other-alcohol-check" class="w-6 h-6 rounded-full border-2 border-slate-500 flex items-center justify-center text-xs font-bold transition">
+              </div>
+            </div>
+            <div id="other-alcohol-input-wrap" class="hidden mt-3 pt-3 border-t border-slate-700/70" onclick="event.stopPropagation()">
+              <textarea
+                id="other-alcohol-text"
+                rows="2"
+                placeholder="ex: Mezcal, Baileys, Sheridan's, Cointreau, cocktail special..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-600/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3: NON-ALCOOLICE ==================== -->
+      <section id="step-3" class="step-section hidden step-fade">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>🥤</span> Fără alcool
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Pentru șpriț, cocktailuri, hidratare sau ceva cald. Bifează câte vrei!
+            </p>
+          </div>
+          <span id="badge-nonalcohol" class="shrink-0 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold">
+            0 alese
+          </span>
+        </div>
+
+        <!-- Non-Alcohol Categories Container (populated by JS) -->
+        <div id="nonalcohol-grid" class="space-y-6"></div>
+
+        <!-- Extra Non-Alcohol Notes -->
+        <div class="mt-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-700/60">
+          <label for="nonalcohol-notes" class="block text-sm font-medium text-cyan-200 mb-2">
+            ✨ Nu e în listă? Scrie alte variante
+          </label>
+          <input
+            type="text"
+            id="nonalcohol-notes"
+            placeholder="ex: Prigat de piersici/căpșuni, lapte vegetal pt cafea, aloe vera..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+          />
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4: RONȚĂIALĂ ==================== -->
+      <section id="step-4" class="step-section hidden step-fade">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>🥨</span> Ronțăială
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Ce punem pe masă lângă pahare? Alege toate poftele tale!
+            </p>
+          </div>
+          <span id="badge-snacks" class="shrink-0 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold">
+            0 alese
+          </span>
+        </div>
+
+        <!-- Snacks Categories Container (populated by JS) -->
+        <div id="snacks-grid" class="space-y-5 mb-6"></div>
+
+        <!-- Optional Brands / Cravings -->
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700/60">
+          <label for="snacks-notes" class="block text-sm font-medium text-amber-200 mb-2">
+            ✨ Ai branduri preferate sau alte pofte de ronțăit?
+          </label>
+          <textarea
+            id="snacks-notes"
+            rows="2"
+            placeholder="ex: Lay's, Chio, Pringles, Doritos, Nutline, Mogyi sau alte sortimente..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 5: EXTRA ==================== -->
+      <section id="step-5" class="step-section hidden step-fade">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <span>🍋</span> Extra
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Siropuri, gheață, lucruri pentru cocktailuri, băuturi calde sau de cumpărat.
+            </p>
+          </div>
+          <span id="badge-extra" class="shrink-0 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold">
+            0 alese
+          </span>
+        </div>
+
+        <!-- Quick Chips Grouped by Subcategory -->
+        <div id="extra-chips" class="space-y-5 mb-6"></div>
+
+        <!-- Free Text Area -->
+        <div class="space-y-2">
+          <label for="extra-notes" class="block text-sm font-medium text-amber-200">
+            📝 Mai ai și alte idei sau lucruri de luat?
+          </label>
+          <textarea
+            id="extra-notes"
+            rows="3"
+            placeholder="ex: sosuri pentru nachos, pahare de vin, gheață în plus..."
+            class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-600/70 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 6: REZUMAT ==================== -->
+      <section id="step-6" class="step-section hidden step-fade">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+            <span>🧾</span> Verifică lista ta înainte să trimiți
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Uită-te rapid peste ce ai ales. Poți modifica orice secțiune dacă ai uitat ceva.
+          </p>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="rounded-2xl bg-slate-900/75 border border-amber-400/30 p-4 sm:p-5 space-y-4">
+          <!-- Name Summary -->
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Nume</div>
+              <div id="sum-name" class="text-lg font-bold text-amber-300 mt-0.5">—</div>
+            </div>
+            <button type="button" onclick="goToStep(1)" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">
+              ✏️ Modifică
+            </button>
+          </div>
+
+          <!-- Alcohol Summary -->
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
+            <div class="flex-1">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">🍾 Alcool</div>
+              <div id="sum-alcohol" class="text-sm text-slate-100 mt-1.5 space-y-1"></div>
+            </div>
+            <button type="button" onclick="goToStep(2)" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">
+              ✏️ Modifică
+            </button>
+          </div>
+
+          <!-- Non-Alcohol Summary -->
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
+            <div class="flex-1">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">🥤 Fără alcool</div>
+              <div id="sum-nonalcohol" class="text-sm text-slate-100 mt-1.5"></div>
+            </div>
+            <button type="button" onclick="goToStep(3)" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">
+              ✏️ Modifică
+            </button>
+          </div>
+
+          <!-- Snacks Summary -->
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-700/70">
+            <div class="flex-1">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">🥨 Ronțăială</div>
+              <div id="sum-snacks" class="text-sm text-slate-100 mt-1.5"></div>
+            </div>
+            <button type="button" onclick="goToStep(4)" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">
+              ✏️ Modifică
+            </button>
+          </div>
+
+          <!-- Extra Summary -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">🍋 Extra</div>
+              <div id="sum-extra" class="text-sm text-slate-100 mt-1.5"></div>
+            </div>
+            <button type="button" onclick="goToStep(5)" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">
+              ✏️ Modifică
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUCCESS SCREEN ==================== -->
+      <section id="step-success" class="hidden step-fade text-center py-4">
+        <div class="text-6xl mb-4 animate-bounce">🥂</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          Super, <span id="success-name" class="text-amber-300"></span>!
+        </h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base max-w-md mx-auto">
+          Lista ta a fost înregistrată 🥂 Ne vedem la cabană! 🏔️❄️
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+          <button
+            type="button"
+            onclick="copyWhatsAppSummary()"
+            class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2"
+          >
+            <span>💬</span> Copiază lista pentru WhatsApp
+          </button>
+          <button
+            type="button"
+            onclick="resetForm()"
+            class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm sm:text-base transition"
+          >
+            🔄 Completează pentru altcineva
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      Făcut cu ❄️ pentru gașca de Revelion la Munte
+    </footer>
+  </div>
+
+  <!-- ==================== STICKY BOTTOM NAVIGATION ==================== -->
+  <div id="nav-buttons" class="sticky-nav fixed bottom-0 left-0 right-0 z-30 px-4 py-3.5">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <button
+        type="button"
+        id="btn-prev"
+        onclick="prevStep()"
+        class="invisible px-5 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-200 font-semibold text-sm sm:text-base transition flex items-center gap-2"
+      >
+        <span>←</span> Înapoi
+      </button>
+
+      <button
+        type="button"
+        id="btn-next"
+        onclick="nextStep()"
+        class="ml-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-teal-300 hover:from-cyan-300 hover:to-teal-200 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition flex items-center gap-2"
+      >
+        Continuă <span>→</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-submit"
+        onclick="submitOrder()"
+        class="hidden ml-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 transition flex items-center gap-2"
+      >
+        <span id="submit-text">Trimite lista mea 🎉</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CONFIGURARE GOOGLE SHEETS ====================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmD3C0wRTt3jxT-cXhsuJ1kehCGB_C0peQgnHwUq7WzyFUHg33hRTzLQ_S3aC9PJXuSw/exec";
+
+    // ==================== DATA DEFINITIONS (PE SUBCATEGORII) ====================
+    const ALCOHOL_CATEGORIES = [
+      {
+        title: '🔥 Principale',
+        items: [
+          { id: 'vodka', name: 'Vodka', emoji: '🍸', placeholder: 'ex: Absolut, Finlandia, Stalinskaya...' },
+          { id: 'rom', name: 'Rom', emoji: '🥃', placeholder: 'ex: Captain Morgan, Havana, Bacardi...' },
+          { id: 'bere', name: 'Bere', emoji: '🍺', placeholder: 'ex: Becks, Timișoreana, Ursus, Heineken...' },
+          { id: 'whisky', name: 'Whisky', emoji: '🥃', placeholder: 'ex: Jack Daniel’s, Jameson, Chivas...' },
+          { id: 'jager', name: 'Jägermeister', emoji: '🦌', placeholder: 'ex: Clasic, Manifest...' },
+          { id: 'tequila', name: 'Tequila', emoji: '🌵', placeholder: 'ex: Jose Cuervo, Olmeca...' },
+          { id: 'gin', name: 'Gin', emoji: '🌿', placeholder: 'ex: Beefeater, Tanqueray, Gordon’s Pink...' },
+        ]
+      },
+      {
+        title: '🍷 Vinuri',
+        items: [
+          { id: 'vin_rosu', name: 'Vin roșu', emoji: '🍷', placeholder: 'ex: Purcari, Recaș, demisec/sec...' },
+          { id: 'vin_alb', name: 'Vin alb', emoji: '🥂', placeholder: 'ex: Cricova, Jidvei, sec/demidulce...' },
+          { id: 'vin_rose', name: 'Vin rosé', emoji: '🌸', placeholder: 'ex: Caii de la Letea, Busuioacă...' },
+          { id: 'vin_casa', name: 'Vin de casă', emoji: '🍇', placeholder: 'ex: Roșu, alb, dulce/sec...' },
+          { id: 'vin_fiert', name: 'Vin fiert', emoji: '🔥', placeholder: 'ex: Cu scorțișoară și portocală...' },
+        ]
+      },
+      {
+        title: '🏔️ De casă / cabană',
+        items: [
+          { id: 'tuica', name: 'Țuică / Pălincă', emoji: '🪵', placeholder: 'ex: De prune, pere, mere...' },
+          { id: 'visinata', name: 'Vișinată', emoji: '🍒', placeholder: 'ex: De casă sau din comerț...' },
+          { id: 'afinata', name: 'Afinată', emoji: '🫐', placeholder: 'ex: De casă, de munte...' },
+        ]
+      },
+      {
+        title: '🎉 Cidru și petrecere',
+        items: [
+          { id: 'strongbow', name: 'Strongbow', emoji: '🍏', placeholder: 'ex: Red Berries, Gold Apple, Dark Fruit...' },
+          { id: 'prosecco', name: 'Prosecco', emoji: '🥂', placeholder: 'ex: Mionetto, Zarea, brut/extra dry...' },
+          { id: 'sampanie', name: 'Șampanie', emoji: '🍾', placeholder: 'ex: Moët, Martini Asti, Zarea...' },
+          { id: 'aperol', name: 'Aperol', emoji: '🍊', placeholder: 'ex: Pentru Aperol Spritz...' },
+        ]
+      },
+      {
+        title: '✨ Altele',
+        items: [
+          { id: 'lichior', name: 'Lichior', emoji: '🍫', placeholder: 'ex: Baileys, Carolans, Sheridan’s...' },
+          { id: 'vermut', name: 'Vermut', emoji: '🍸', placeholder: 'ex: Martini Bianco / Rosso, Garrone...' },
+          { id: 'bere_fara_alcool', name: 'Bere fără alcool', emoji: '🍺', placeholder: 'ex: Ursus Cooler, Heineken 0.0...' },
+          { id: 'cidru', name: 'Cidru', emoji: '🍐', placeholder: 'ex: Somersby, Old Mout, Mândra...' },
+        ]
+      },
+      {
+        title: '🍹 Shoturi și cocktailuri',
+        items: [
+          { id: 'limoncello', name: 'Limoncello', emoji: '🍋', placeholder: 'ex: Clasic italian...' },
+          { id: 'campari', name: 'Campari', emoji: '🟥', placeholder: 'ex: Pentru Campari Orange / Negroni...' },
+          { id: 'hugo', name: 'Hugo', emoji: '🌿', placeholder: 'ex: Gata preparat sau ingrediente...' },
+        ]
+      }
+    ];
+
+    const NON_ALCOHOL_CATEGORIES = [
+      {
+        title: '🥤 Cola',
+        items: [
+          { id: 'pepsi_max', name: 'Pepsi Max', emoji: '🖤' },
+          { id: 'pepsi', name: 'Pepsi', emoji: '🔵' },
+          { id: 'cola', name: 'Coca-Cola', emoji: '🔴' },
+          { id: 'cola_zero', name: 'Cola Zero', emoji: '⚫' },
+        ]
+      },
+      {
+        title: '🧃 Sucuri',
+        items: [
+          { id: 'prigat', name: 'Prigat', emoji: '🍑' },
+          { id: 'mere', name: 'Suc de mere', emoji: '🍏' },
+          { id: 'portocale', name: 'Suc de portocale', emoji: '🍊' },
+          { id: 'rodii', name: 'Suc de rodii', emoji: '🌺' },
+          { id: 'merisoare', name: 'Suc de merișoare', emoji: '🍒' },
+          { id: 'ananas', name: 'Suc de ananas', emoji: '🍍' },
+          { id: 'grepfrut', name: 'Suc de grepfrut', emoji: '🩷' },
+          { id: 'multivitamine', name: 'Multivitamine', emoji: '🥭' },
+          { id: 'rosii', name: 'Suc de roșii', emoji: '🍅' },
+          { id: 'lamaie_lime', name: 'Lămâie / Lime', emoji: '🍋' },
+        ]
+      },
+      {
+        title: '🫧 Acidulate',
+        items: [
+          { id: 'sprite', name: 'Sprite', emoji: '🍋' },
+          { id: 'fanta', name: 'Fanta', emoji: '🟠' },
+          { id: 'apa_tonica', name: 'Apă tonică', emoji: '🧊' },
+          { id: 'schweppes_mandarin', name: 'Schweppes Mandarin', emoji: '🍊' },
+          { id: 'bitter_lemon', name: 'Bitter Lemon', emoji: '💛' },
+          { id: 'ginger_beer', name: 'Ginger Beer', emoji: '🫚' },
+          { id: 'red_bull', name: 'Red Bull', emoji: '⚡' },
+        ]
+      },
+      {
+        title: '💧 Apă',
+        items: [
+          { id: 'apa_minerala', name: 'Apă minerală', emoji: '🫧' },
+          { id: 'apa_plata', name: 'Apă plată', emoji: '💧' },
+          { id: 'apa_cocos', name: 'Apă de cocos', emoji: '🥥' },
+        ]
+      },
+      {
+        title: '☕ Calde',
+        items: [
+          { id: 'ceai', name: 'Ceai', emoji: '🍵' },
+          { id: 'cafea', name: 'Cafea', emoji: '☕' },
+          { id: 'ciocolata_calda', name: 'Ciocolată caldă', emoji: '🍫' },
+        ]
+      },
+      {
+        title: '🧊 Răcoritoare',
+        items: [
+          { id: 'limonada', name: 'Limonadă', emoji: '🍋' },
+          { id: 'socata', name: 'Socată', emoji: '🌼' },
+          { id: 'ice_tea', name: 'Ice Tea', emoji: '🍑' },
+        ]
+      }
+    ];
+
+    const SNACK_CATEGORIES = [
+      {
+        title: '🥔 Chipsuri',
+        items: [
+          { id: 'chips_sare', label: '🧂 Chipsuri cu sare' },
+          { id: 'chips_bbq', label: '🔥 Chipsuri BBQ' },
+          { id: 'chips_smantana_ceapa', label: '🧅 Smântână și ceapă' },
+          { id: 'chips_pui', label: '🍗 Chipsuri cu pui' },
+          { id: 'chips_picante', label: '🌶️ Picante / Chili' },
+          { id: 'chips_cascaval', label: '🧀 Cașcaval / Brânză' },
+          { id: 'chips_paprika', label: '🫑 Paprika / Boia' },
+          { id: 'chips_otet', label: '⚡ Sare și oțet' },
+          { id: 'nachos', label: '🌮 Nachos / Tortilla' },
+        ]
+      },
+      {
+        title: '🥜 Alune, nuci & semințe',
+        items: [
+          { id: 'alune_sarate', label: '🥜 Alune prăjite & sărate' },
+          { id: 'fistic', label: '🟢 Fistic' },
+          { id: 'caju', label: '🌰 Caju' },
+          { id: 'migdale', label: '🤎 Migdale' },
+          { id: 'arahide_crusta', label: '🔥 Arahide în crustă' },
+          { id: 'seminte_fs', label: '🌻 Semințe floarea-soarelui' },
+          { id: 'seminte_dovleac', label: '🎃 Semințe de dovleac' },
+        ]
+      },
+      {
+        title: '🥨 Alte ronțăieli sărate',
+        items: [
+          { id: 'covrigei', label: '🥨 Covrigei / Pretzels' },
+          { id: 'sticksuri', label: '🥖 Sticksuri' },
+          { id: 'popcorn', label: '🍿 Popcorn' },
+          { id: 'pufuleti', label: '💛 Pufuleți' },
+          { id: 'biscuiti_sarati', label: '🍘 Biscuiți sărați / Tuc' },
+          { id: 'grisine', label: '🥖 Grisine' },
+          { id: 'bake_rolls', label: '🧄 Bake Rolls' },
+        ]
+      },
+      {
+        title: '🍫 Ceva dulce',
+        items: [
+          { id: 'ciocolata', label: '🍫 Ciocolată' },
+          { id: 'napolitane', label: '🧇 Napolitane' },
+          { id: 'biscuiti_dulci', label: '🍪 Biscuiți dulci' },
+          { id: 'jeleuri', label: '🐻 Jeleuri' },
+          { id: 'bomboane', label: '🍬 Bomboane / Rafaello' },
+        ]
+      }
+    ];
+
+    const EXTRA_CATEGORIES = [
+      {
+        title: '🧪 Siropuri',
+        items: [
+          { id: 'sirop_blue_curacao', label: '🔵 Blue Curaçao' },
+          { id: 'sirop_grenadine', label: '🔴 Grenadine' },
+          { id: 'sirop_zmeura', label: '🍓 Sirop de zmeură' },
+          { id: 'sirop_soc', label: '🌼 Sirop de soc' },
+          { id: 'sirop_menta', label: '🌿 Sirop de mentă' },
+        ]
+      },
+      {
+        title: '🍸 Pentru shoturi și cocktailuri',
+        items: [
+          { id: 'extra_lime', label: '🍈 Lime' },
+          { id: 'extra_lamai', label: '🍋 Lămâi' },
+          { id: 'extra_gheata', label: '🧊 Gheață' },
+          { id: 'extra_menta', label: '🌿 Mentă proaspătă' },
+          { id: 'extra_sare', label: '🧂 Sare (pt tequila)' },
+          { id: 'extra_zahar_brun', label: '🟤 Zahăr brun' },
+        ]
+      },
+      {
+        title: '☕ Pentru băuturi calde',
+        items: [
+          { id: 'extra_scortisoara', label: '🪵 Scorțișoară' },
+          { id: 'extra_cuisoare', label: '✨ Cuișoare' },
+          { id: 'extra_miere', label: '🍯 Miere' },
+          { id: 'extra_frisca', label: '🍦 Frișcă' },
+          { id: 'extra_marshmallow', label: '☁️ Marshmallow' },
+        ]
+      },
+      {
+        title: '🛒 De cumpărat',
+        items: [
+          { id: 'extra_pahare_shot', label: '🥃 Pahare de shot' },
+          { id: 'extra_pahare_unica', label: '🥤 Pahare de unică folosință' },
+          { id: 'extra_paie', label: '🧋 Paie' },
+        ]
+      }
+    ];
+
+    // Flatten helpers for quick lookups
+    const ALL_ALCOHOL_ITEMS = ALCOHOL_CATEGORIES.flatMap(c => c.items);
+    const ALL_NON_ALCOHOL_ITEMS = NON_ALCOHOL_CATEGORIES.flatMap(c => c.items);
+    const ALL_SNACK_ITEMS = SNACK_CATEGORIES.flatMap(c => c.items);
+    const ALL_EXTRA_ITEMS = EXTRA_CATEGORIES.flatMap(c => c.items);
+
+    const STEP_META = {
+      1: { label: 'Pasul 1 din 6 • Salut! Cine ești?', percent: 17 },
+      2: { label: 'Pasul 2 din 6 • Ce bem? (Alcool)', percent: 33 },
+      3: { label: 'Pasul 3 din 6 • Fără alcool', percent: 50 },
+      4: { label: 'Pasul 4 din 6 • Ronțăială', percent: 67 },
+      5: { label: 'Pasul 5 din 6 • Extra', percent: 83 },
+      6: { label: 'Pasul 6 din 6 • Verifică lista ta', percent: 100 },
+    };
+
+    // ==================== APPLICATION STATE ====================
+    let currentStep = 1;
+    const state = {
+      name: '',
+      alcohol: {}, // { [id]: { selected: boolean, brand: string } }
+      otherAlcoholSelected: false,
+      otherAlcoholText: '',
+      nonAlcohol: new Set(),
+      nonAlcoholNotes: '',
+      snacks: new Set(),
+      snacksNotes: '',
+      extraChips: new Set(),
+      extraNotes: '',
+    };
+
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      renderAlcoholGrid();
+      renderNonAlcoholGrid();
+      renderSnacksGrid();
+      renderExtraChips();
+      bindStaticInputs();
+      updateNavigationUI();
+      initSnowfall();
+    }
+
+    function bindStaticInputs() {
+      const nameInput = document.getElementById('user-name');
+      nameInput.addEventListener('input', (e) => {
+        state.name = e.target.value;
+        if (state.name.trim() !== '') {
+          document.getElementById('name-error').classList.add('hidden');
+        }
+      });
+      nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && currentStep === 1) {
+          e.preventDefault();
+          nextStep();
+        }
+      });
+
+      document.getElementById('other-alcohol-text').addEventListener('input', (e) => {
+        state.otherAlcoholText = e.target.value;
+      });
+
+      document.getElementById('nonalcohol-notes').addEventListener('input', (e) => {
+        state.nonAlcoholNotes = e.target.value;
+      });
+
+      document.getElementById('snacks-notes').addEventListener('input', (e) => {
+        state.snacksNotes = e.target.value;
+      });
+
+      document.getElementById('extra-notes').addEventListener('input', (e) => {
+        state.extraNotes = e.target.value;
+      });
+    }
+
+    // ==================== RENDERING FUNCTIONS ====================
+    function renderAlcoholGrid() {
+      const container = document.getElementById('alcohol-grid');
+      container.innerHTML = ALCOHOL_CATEGORIES.map((cat) => {
+        const cardsHtml = cat.items.map((d) => {
+          const isSelected = Boolean(state.alcohol[d.id]?.selected);
+          const brandVal = escapeHtml(state.alcohol[d.id]?.brand || '');
+          return `
+            <div
+              id="alc-card-${d.id}"
+              onclick="toggleAlcohol('${d.id}')"
+              class="drink-card ${isSelected ? 'selected' : ''} rounded-2xl p-3.5 cursor-pointer select-none flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-2xl shrink-0">${d.emoji}</span>
+                  <span class="font-semibold text-sm sm:text-base text-white truncate">${d.name}</span>
+                </div>
+                <div class="w-5 h-5 shrink-0 rounded-full border-2 ${isSelected ? 'border-cyan-400 bg-cyan-400 text-slate-950' : 'border-slate-500'} flex items-center justify-center text-xs font-extrabold transition">
+                  ${isSelected ? '✓' : ''}
+                </div>
+              </div>
+              <div class="${isSelected ? 'mt-3 pt-2.5 border-t border-cyan-400/20' : 'hidden'}" onclick="event.stopPropagation()">
+                <input
+                  type="text"
+                  id="brand-input-${d.id}"
+                  value="${brandVal}"
+                  oninput="updateAlcoholBrand('${d.id}', this.value)"
+                  placeholder="${d.placeholder}"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-cyan-400/35 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+                />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <h3 class="text-xs uppercase tracking-wider font-bold text-cyan-300/90 mb-2.5">${cat.title}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${cardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      updateBadges();
+    }
+
+    function renderNonAlcoholGrid() {
+      const container = document.getElementById('nonalcohol-grid');
+      container.innerHTML = NON_ALCOHOL_CATEGORIES.map((cat) => {
+        const cardsHtml = cat.items.map((d) => {
+          const isSelected = state.nonAlcohol.has(d.id);
+          return `
+            <div
+              onclick="toggleNonAlcohol('${d.id}')"
+              class="drink-card ${isSelected ? 'selected' : ''} rounded-2xl p-3 cursor-pointer select-none flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">${d.emoji}</span>
+                <span class="font-medium text-sm text-white truncate">${d.name}</span>
+              </div>
+              <div class="w-5 h-5 shrink-0 rounded-full border-2 ${isSelected ? 'border-cyan-400 bg-cyan-400 text-slate-950' : 'border-slate-500'} flex items-center justify-center text-xs font-extrabold transition">
+                ${isSelected ? '✓' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <h3 class="text-xs uppercase tracking-wider font-bold text-cyan-300/90 mb-2.5">${cat.title}</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${cardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      updateBadges();
+    }
+
+    function renderSnacksGrid() {
+      const container = document.getElementById('snacks-grid');
+      container.innerHTML = SNACK_CATEGORIES.map((cat) => {
+        const chipsHtml = cat.items.map((item) => {
+          const isSelected = state.snacks.has(item.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleSnack('${item.id}')"
+              class="chip-btn ${isSelected ? 'selected' : ''} px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5"
+            >
+              <span>${item.label}</span>
+              ${isSelected ? '<span class="text-amber-300 font-bold ml-0.5">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <h3 class="text-xs uppercase tracking-wider font-bold text-amber-300/90 mb-2.5">${cat.title}</h3>
+            <div class="flex flex-wrap gap-2">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      updateBadges();
+    }
+
+    function renderExtraChips() {
+      const container = document.getElementById('extra-chips');
+      container.innerHTML = EXTRA_CATEGORIES.map((cat) => {
+        const chipsHtml = cat.items.map((item) => {
+          const isSelected = state.extraChips.has(item.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleExtraChip('${item.id}')"
+              class="chip-btn ${isSelected ? 'selected' : ''} px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5"
+            >
+              <span>${item.label}</span>
+              ${isSelected ? '<span class="text-amber-300 font-bold ml-0.5">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <h3 class="text-xs uppercase tracking-wider font-bold text-amber-300/90 mb-2.5">${cat.title}</h3>
+            <div class="flex flex-wrap gap-2">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      updateBadges();
+    }
+
+    // ==================== INTERACTION HANDLERS ====================
+    function toggleAlcohol(id) {
+      if (!state.alcohol[id]) {
+        state.alcohol[id] = { selected: true, brand: '' };
+      } else {
+        state.alcohol[id].selected = !state.alcohol[id].selected;
+      }
+      renderAlcoholGrid();
+      if (state.alcohol[id].selected) {
+        const input = document.getElementById(`brand-input-${id}`);
+        if (input) setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function updateAlcoholBrand(id, val) {
+      if (!state.alcohol[id]) state.alcohol[id] = { selected: true, brand: '' };
+      state.alcohol[id].brand = val;
+    }
+
+    function toggleOtherAlcohol() {
+      state.otherAlcoholSelected = !state.otherAlcoholSelected;
+      const card = document.getElementById('other-alcohol-card');
+      const check = document.getElementById('other-alcohol-check');
+      const wrap = document.getElementById('other-alcohol-input-wrap');
+
+      if (state.otherAlcoholSelected) {
+        card.classList.add('selected-gold');
+        check.classList.remove('border-slate-500');
+        check.classList.add('border-amber-400', 'bg-amber-400', 'text-slate-950');
+        check.textContent = '✓';
+        wrap.classList.remove('hidden');
+        setTimeout(() => document.getElementById('other-alcohol-text').focus(), 50);
+      } else {
+        card.classList.remove('selected-gold');
+        check.classList.add('border-slate-500');
+        check.classList.remove('border-amber-400', 'bg-amber-400', 'text-slate-950');
+        check.textContent = '';
+        wrap.classList.add('hidden');
+      }
+      updateBadges();
+    }
+
+    function toggleNonAlcohol(id) {
+      if (state.nonAlcohol.has(id)) {
+        state.nonAlcohol.delete(id);
+      } else {
+        state.nonAlcohol.add(id);
+      }
+      renderNonAlcoholGrid();
+    }
+
+    function toggleSnack(id) {
+      if (state.snacks.has(id)) {
+        state.snacks.delete(id);
+      } else {
+        state.snacks.add(id);
+      }
+      renderSnacksGrid();
+    }
+
+    function toggleExtraChip(id) {
+      if (state.extraChips.has(id)) {
+        state.extraChips.delete(id);
+      } else {
+        state.extraChips.add(id);
+      }
+      renderExtraChips();
+    }
+
+    function updateBadges() {
+      const alcCount = ALL_ALCOHOL_ITEMS.filter(d => state.alcohol[d.id]?.selected).length + (state.otherAlcoholSelected ? 1 : 0);
+      const nonAlcCount = state.nonAlcohol.size;
+      const snacksCount = state.snacks.size;
+      const extraCount = state.extraChips.size;
+
+      document.getElementById('badge-alcohol').textContent = `${alcCount} ${alcCount === 1 ? 'aleasă' : 'alese'}`;
+      document.getElementById('badge-nonalcohol').textContent = `${nonAlcCount} ${nonAlcCount === 1 ? 'aleasă' : 'alese'}`;
+      document.getElementById('badge-snacks').textContent = `${snacksCount} ${snacksCount === 1 ? 'aleasă' : 'alese'}`;
+      document.getElementById('badge-extra').textContent = `${extraCount} ${extraCount === 1 ? 'aleasă' : 'alese'}`;
+    }
+
+    // ==================== STEP NAVIGATION ====================
+    function validateName() {
+      if (state.name.trim() === '') {
+        document.getElementById('name-error').classList.remove('hidden');
+        document.getElementById('user-name').focus();
+        showToast('⚠️', 'Scrie numele tău ca să continuăm!');
+        return false;
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (currentStep === 1 && !validateName()) return;
+      if (currentStep < 6) {
+        goToStep(currentStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        goToStep(currentStep - 1);
+      }
+    }
+
+    function tryJumpToStep(step) {
+      if (step > 1 && !validateName()) return;
+      goToStep(step);
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`step-${i}`);
+        if (el) el.classList.toggle('hidden', i !== currentStep);
+      }
+      document.getElementById('step-success').classList.add('hidden');
+      document.getElementById('progress-wrapper').classList.remove('hidden');
+      document.getElementById('nav-buttons').classList.remove('hidden');
+
+      if (currentStep === 6) {
+        renderSummary();
+      }
+
+      updateNavigationUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavigationUI() {
+      const meta = STEP_META[currentStep];
+      document.getElementById('step-label').textContent = meta.label;
+      document.getElementById('step-percent').textContent = `${meta.percent}%`;
+      document.getElementById('progress-bar').style.width = `${meta.percent}%`;
+
+      const dots = document.querySelectorAll('.step-dot');
+      dots.forEach((dot, idx) => {
+        const stepIdx = idx + 1;
+        dot.classList.remove('bg-cyan-400', 'bg-amber-400', 'bg-slate-700');
+        if (stepIdx < currentStep) {
+          dot.classList.add('bg-amber-400');
+        } else if (stepIdx === currentStep) {
+          dot.classList.add('bg-cyan-400');
+        } else {
+          dot.classList.add('bg-slate-700');
+        }
+      });
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+
+      btnPrev.classList.toggle('invisible', currentStep === 1);
+      btnNext.classList.toggle('hidden', currentStep === 6);
+      btnSubmit.classList.toggle('hidden', currentStep !== 6);
+    }
+
+    // ==================== SUMMARY RENDERING ====================
+    function renderSummary() {
+      document.getElementById('sum-name').textContent = state.name.trim() || '—';
+
+      // Alcohol
+      const alcLines = [];
+      ALL_ALCOHOL_ITEMS.forEach((d) => {
+        if (state.alcohol[d.id]?.selected) {
+          const brand = (state.alcohol[d.id].brand || '').trim();
+          alcLines.push(
+            `<div class="flex items-center gap-1.5"><span>${d.emoji}</span> <span class="font-semibold text-white">${escapeHtml(d.name)}</span>${brand ? ` <span class="text-amber-300">(${escapeHtml(brand)})</span>` : ''}</div>`
+          );
+        }
+      });
+      if (state.otherAlcoholSelected && state.otherAlcoholText.trim()) {
+        alcLines.push(`<div class="text-amber-200">📝 Altele: ${escapeHtml(state.otherAlcoholText.trim())}</div>`);
+      }
+      document.getElementById('sum-alcohol').innerHTML = alcLines.length
+        ? alcLines.join('')
+        : '<span class="text-slate-400 italic">Nimic selectat</span>';
+
+      // Non-Alcohol
+      const nonAlcNames = ALL_NON_ALCOHOL_ITEMS
+        .filter(d => state.nonAlcohol.has(d.id))
+        .map(d => `${d.emoji} ${d.name}`);
+      if (state.nonAlcoholNotes.trim()) {
+        nonAlcNames.push(`📝 ${state.nonAlcoholNotes.trim()}`);
+      }
+      document.getElementById('sum-nonalcohol').innerHTML = nonAlcNames.length
+        ? escapeHtml(nonAlcNames.join(', '))
+        : '<span class="text-slate-400 italic">Nimic selectat</span>';
+
+      // Snacks
+      const snackLabels = ALL_SNACK_ITEMS
+        .filter(s => state.snacks.has(s.id))
+        .map(s => s.label);
+      if (state.snacksNotes.trim()) {
+        snackLabels.push(`📝 ${state.snacksNotes.trim()}`);
+      }
+      document.getElementById('sum-snacks').innerHTML = snackLabels.length
+        ? escapeHtml(snackLabels.join(', '))
+        : '<span class="text-slate-400 italic">Nimic selectat</span>';
+
+      // Extra
+      const extraLabels = ALL_EXTRA_ITEMS
+        .filter(e => state.extraChips.has(e.id))
+        .map(e => e.label);
+      if (state.extraNotes.trim()) {
+        extraLabels.push(`📝 ${state.extraNotes.trim()}`);
+      }
+      document.getElementById('sum-extra').innerHTML = extraLabels.length
+        ? escapeHtml(extraLabels.join(', '))
+        : '<span class="text-slate-400 italic">Nimic selectat</span>';
+    }
+
+    // ==================== SUBMIT TO GOOGLE SHEETS ====================
+    function toCleanLower(str) {
+      return (str || '').toString().trim().toLowerCase();
+    }
+
+    function stripLeadingEmoji(label) {
+      return label.replace(/^[^\w\săâîșțĂÂÎȘȚ]+\s*/, '').trim();
+    }
+
+    function buildSheetPayload() {
+      const alcool = [];
+      ALL_ALCOHOL_ITEMS.forEach((d) => {
+        if (state.alcohol[d.id]?.selected) {
+          alcool.push({
+            name: toCleanLower(d.name),
+            brand: toCleanLower(state.alcohol[d.id].brand),
+          });
+        }
+      });
+
+      const altAlcool = state.otherAlcoholSelected
+        ? toCleanLower(state.otherAlcoholText)
+        : '';
+
+      const nonAlcool = ALL_NON_ALCOHOL_ITEMS
+        .filter(d => state.nonAlcohol.has(d.id))
+        .map(d => toCleanLower(d.name));
+
+      const rontaiala = ALL_SNACK_ITEMS
+        .filter(c => state.snacks.has(c.id))
+        .map(c => toCleanLower(stripLeadingEmoji(c.label)));
+
+      const extra = ALL_EXTRA_ITEMS
+        .filter(c => state.extraChips.has(c.id))
+        .map(c => toCleanLower(stripLeadingEmoji(c.label)));
+
+      return {
+        nume: toCleanLower(state.name),
+        alcool: alcool,
+        altAlcool: altAlcool,
+        nonAlcool: nonAlcool,
+        altNonAlcool: toCleanLower(state.nonAlcoholNotes),
+        rontaiala: rontaiala,
+        rontaialaNote: toCleanLower(state.snacksNotes),
+        extra: extra,
+        extraNote: toCleanLower(state.extraNotes),
+      };
+    }
+
+    async function submitOrder() {
+      const btn = document.getElementById('btn-submit');
+      const btnText = document.getElementById('submit-text');
+      btn.disabled = true;
+      btnText.textContent = 'Se trimite... ⏳';
+
+      const displayName = state.name.trim();
+      const payload = buildSheetPayload();
+
+      try {
+        if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim() !== '') {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          const saved = JSON.parse(localStorage.getItem('revelion_orders') || '[]');
+          saved.push(payload);
+          localStorage.setItem('revelion_orders', JSON.stringify(saved));
+          await new Promise((r) => setTimeout(r, 400));
+        }
+
+        showToast('✅', 'Lista ta a fost trimisă cu succes!');
+        showSuccessScreen(displayName);
+      } catch (err) {
+        console.error('Eroare la trimitere:', err);
+        showToast('⚠️', 'A apărut o eroare la trimitere. Încearcă din nou!');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Trimite lista mea 🎉';
+      }
+    }
+
+    function showSuccessScreen(displayName) {
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`step-${i}`);
+        if (el) el.classList.add('hidden');
+      }
+      document.getElementById('progress-wrapper').classList.add('hidden');
+      document.getElementById('nav-buttons').classList.add('hidden');
+      document.getElementById('success-name').textContent = displayName || 'prietene';
+      document.getElementById('step-success').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      launchConfetti();
+    }
+
+    // ==================== WHATSAPP COPY & RESET ====================
+    function copyWhatsAppSummary() {
+      const alcList = [];
+      ALL_ALCOHOL_ITEMS.forEach((d) => {
+        if (state.alcohol[d.id]?.selected) {
+          const brand = (state.alcohol[d.id].brand || '').trim();
+          alcList.push(brand ? `${d.name} (${brand})` : d.name);
+        }
+      });
+      if (state.otherAlcoholSelected && state.otherAlcoholText.trim()) {
+        alcList.push(`Altele: ${state.otherAlcoholText.trim()}`);
+      }
+
+      const nonAlcList = ALL_NON_ALCOHOL_ITEMS
+        .filter(d => state.nonAlcohol.has(d.id))
+        .map(d => d.name);
+      if (state.nonAlcoholNotes.trim()) nonAlcList.push(state.nonAlcoholNotes.trim());
+
+      const snacksList = ALL_SNACK_ITEMS
+        .filter(s => state.snacks.has(s.id))
+        .map(s => stripLeadingEmoji(s.label));
+      if (state.snacksNotes.trim()) snacksList.push(state.snacksNotes.trim());
+
+      const extraList = ALL_EXTRA_ITEMS
+        .filter(e => state.extraChips.has(e.id))
+        .map(e => stripLeadingEmoji(e.label));
+      if (state.extraNotes.trim()) extraList.push(state.extraNotes.trim());
+
+      const text = [
+        `🏔️ *Revelion la Munte — Lista mea*`,
+        `👤 *Nume:* ${state.name.trim()}`,
+        `🍾 *Alcool:* ${alcList.length ? alcList.join(', ') : 'Nimic'}`,
+        `🥤 *Fără alcool:* ${nonAlcList.length ? nonAlcList.join(', ') : 'Nimic'}`,
+        `🥨 *Ronțăială:* ${snacksList.length ? snacksList.join(', ') : 'Nimic'}`,
+        `🍋 *Extra:* ${extraList.length ? extraList.join(', ') : 'Nimic'}`,
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋', 'Lista a fost copiată! O poți lipi direct pe WhatsApp.');
+      } catch (e) {
+        showToast('⚠️', 'Nu am putut copia automat lista.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function resetForm() {
+      state.name = '';
+      state.alcohol = {};
+      state.otherAlcoholSelected = false;
+      state.otherAlcoholText = '';
+      state.nonAlcohol.clear();
+      state.nonAlcoholNotes = '';
+      state.snacks.clear();
+      state.snacksNotes = '';
+      state.extraChips.clear();
+      state.extraNotes = '';
+
+      document.getElementById('user-name').value = '';
+      document.getElementById('other-alcohol-text').value = '';
+      document.getElementById('nonalcohol-notes').value = '';
+      document.getElementById('snacks-notes').value = '';
+      document.getElementById('extra-notes').value = '';
+
+      const card = document.getElementById('other-alcohol-card');
+      const check = document.getElementById('other-alcohol-check');
+      const wrap = document.getElementById('other-alcohol-input-wrap');
+      card.classList.remove('selected-gold');
+      check.classList.add('border-slate-500');
+      check.classList.remove('border-amber-400', 'bg-amber-400', 'text-slate-950');
+      check.textContent = '';
+      wrap.classList.add('hidden');
+
+      renderAlcoholGrid();
+      renderNonAlcoholGrid();
+      renderSnacksGrid();
+      renderExtraChips();
+      goToStep(1);
+    }
+
+    // ==================== UTILITIES ====================
+    let toastTimeout = null;
+    function showToast(icon, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== SNOWFALL & CONFETTI ANIMATIONS ====================
+    function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 0.8,
+        speed: Math.random() * 0.7 + 0.25,
+        drift: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.5 + 0.2,
+      }));
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach((f) => {
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 232, 240, ${f.opacity})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      const width = (canvas.width = window.innerWidth);
+      const height = (canvas.height = window.innerHeight);
+      const colors = ['#22d3ee', '#fbbf24', '#34d399', '#f472b6', '#ffffff'];
+
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: width / 2 + (Math.random() - 0.5) * 140,
+        y: height * 0.35,
+        vx: (Math.random() - 0.5) * 10,
+        vy: Math.random() * -11 - 3,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2,
+        life: 110,
+      }));
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, width, height);
+        let active = false;
+        pieces.forEach((p) => {
+          if (p.life <= 0) return;
+          active = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25;
+          p.rot += p.vRot;
+          p.life -= 1;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life / 110);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (active) {
+          requestAnimationFrame(drawConfetti);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+        }
+      }
+      drawConfetti();
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
