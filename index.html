@@ -206,7 +206,7 @@
         <div class="text-center sm:text-left mb-5">
           <div class="text-4xl mb-2">👋</div>
           <h2 class="text-xl sm:text-2xl font-bold text-white">Salut! Cine ești?</h2>
-          <p class="text-sm text-slate-300 mt-1">Scrie numele sau porecla ta ca să știm a cui e lista pentru cabană.</p>
+          <p class="text-sm text-slate-300 mt-1">Alege-ți numele din listă ca să știm a cui e comanda pentru cabană.</p>
         </div>
 
         <!-- Info Banner pentru completări ulterioare -->
@@ -214,23 +214,47 @@
           <span class="text-lg shrink-0">💡</span>
           <div>
             <span class="font-semibold text-cyan-300">Vrei să mai adaugi ceva la comanda ta deja plasată?</span>
-            Completează-ți din nou numele și trimite o comandă nouă <span class="font-medium text-white">doar cu noile produse</span> pe care vrei să le adaugi!
+            Selectează din nou numele tău din listă și trimite o comandă nouă <span class="font-medium text-white">doar cu noile produse</span> pe care vrei să le adaugi!
           </div>
         </div>
 
         <div class="space-y-3">
           <label for="user-name" class="block text-sm font-medium text-slate-200">
-            Nume / Poreclă <span class="text-amber-400">*</span>
+            Alege numele tău <span class="text-amber-400">*</span>
           </label>
-          <input
-            type="text"
-            id="user-name"
-            autocomplete="name"
-            placeholder="ex: Alex, Andreea, Băiatu' cu șprițul..."
-            class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-slate-600/70 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 text-base transition"
-          />
+          <div class="relative">
+            <select
+              id="user-name"
+              class="w-full appearance-none px-4 py-3.5 pr-10 rounded-2xl bg-slate-900/90 border border-slate-600/70 text-white focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 text-base transition cursor-pointer"
+            >
+              <option value="" disabled selected>-- Alege numele tău din listă --</option>
+              <option value="Remus">1. Remus</option>
+              <option value="Pauna">2. Pauna</option>
+              <option value="Vladut">3. Vladut</option>
+              <option value="Sanzi">4. Sanzi</option>
+              <option value="Adita">5. Adita</option>
+              <option value="Bubu">6. Bubu</option>
+              <option value="Carmen">7. Carmen</option>
+              <option value="Daria">8. Daria</option>
+              <option value="Eric">9. Eric</option>
+              <option value="Edi foamea">10. Edi foamea</option>
+              <option value="Ion">11. Ion</option>
+              <option value="Lucian">12. Lucian</option>
+              <option value="Adelina">13. Adelina</option>
+              <option value="Octavian">14. Octavian</option>
+              <option value="Ovidiu">15. Ovidiu</option>
+              <option value="Razvan">16. Razvan</option>
+              <option value="Sorana">17. Sorana</option>
+              <option value="Stan">18. Stan</option>
+              <option value="Emi">19. Emi</option>
+              <option value="Bianca">20. Bianca</option>
+              <option value="Gabi">21. Gabi</option>
+              <option value="Patricia">22. Patricia</option>
+            </select>
+            <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">▼</span>
+          </div>
           <p id="name-error" class="hidden text-sm text-rose-400 font-medium flex items-center gap-1.5">
-            <span>⚠️</span> Te rog să scrii numele tău înainte să mergi mai departe.
+            <span>⚠️</span> Te rog să alegi numele tău din listă înainte să mergi mai departe.
           </p>
         </div>
 
@@ -606,17 +630,8 @@
         title: '✨ Altele',
         items: [
           { id: 'lichior', name: 'Lichior', emoji: '🍫', placeholder: 'ex: Baileys, Carolans, Sheridan’s...' },
-          { id: 'vermut', name: 'Vermut', emoji: '🍸', placeholder: 'ex: Martini Bianco / Rosso, Garrone...' },
           { id: 'bere_fara_alcool', name: 'Bere fără alcool', emoji: '🍺', placeholder: 'ex: Ursus Cooler, Heineken 0.0...' },
           { id: 'cidru', name: 'Cidru', emoji: '🍐', placeholder: 'ex: Somersby, Old Mout, Mândra...' },
-        ]
-      },
-      {
-        title: '🍹 Shoturi și cocktailuri',
-        items: [
-          { id: 'limoncello', name: 'Limoncello', emoji: '🍋', placeholder: 'ex: Clasic italian...' },
-          { id: 'campari', name: 'Campari', emoji: '🟥', placeholder: 'ex: Pentru Campari Orange / Negroni...' },
-          { id: 'hugo', name: 'Hugo', emoji: '🌿', placeholder: 'ex: Gata preparat sau ingrediente...' },
         ]
       }
     ];
@@ -641,9 +656,6 @@
           { id: 'merisoare', name: 'Suc de merișoare', emoji: '🍒' },
           { id: 'ananas', name: 'Suc de ananas', emoji: '🍍' },
           { id: 'grepfrut', name: 'Suc de grepfrut', emoji: '🩷' },
-          { id: 'multivitamine', name: 'Multivitamine', emoji: '🥭' },
-          { id: 'rosii', name: 'Suc de roșii', emoji: '🍅' },
-          { id: 'lamaie_lime', name: 'Lămâie / Lime', emoji: '🍋' },
         ]
       },
       {
@@ -652,9 +664,8 @@
           { id: 'sprite', name: 'Sprite', emoji: '🍋' },
           { id: 'fanta', name: 'Fanta', emoji: '🟠' },
           { id: 'apa_tonica', name: 'Apă tonică', emoji: '🧊' },
-          { id: 'schweppes_mandarin', name: 'Schweppes Mandarin', emoji: '🍊' },
+          { id: 'schweppes_mandarin', name: 'Schweppes', emoji: '🍊' },
           { id: 'bitter_lemon', name: 'Bitter Lemon', emoji: '💛' },
-          { id: 'ginger_beer', name: 'Ginger Beer', emoji: '🫚' },
           { id: 'red_bull', name: 'Red Bull', emoji: '⚡' },
         ]
       },
@@ -663,7 +674,6 @@
         items: [
           { id: 'apa_minerala', name: 'Apă minerală', emoji: '🫧' },
           { id: 'apa_plata', name: 'Apă plată', emoji: '💧' },
-          { id: 'apa_cocos', name: 'Apă de cocos', emoji: '🥥' },
         ]
       },
       {
@@ -672,14 +682,6 @@
           { id: 'ceai', name: 'Ceai', emoji: '🍵' },
           { id: 'cafea', name: 'Cafea', emoji: '☕' },
           { id: 'ciocolata_calda', name: 'Ciocolată caldă', emoji: '🍫' },
-        ]
-      },
-      {
-        title: '🧊 Răcoritoare',
-        items: [
-          { id: 'limonada', name: 'Limonadă', emoji: '🍋' },
-          { id: 'socata', name: 'Socată', emoji: '🌼' },
-          { id: 'ice_tea', name: 'Ice Tea', emoji: '🍑' },
         ]
       }
     ];
@@ -703,18 +705,14 @@
         title: '🥜 Alune, nuci & semințe',
         items: [
           { id: 'alune_sarate', label: '🥜 Alune prăjite & sărate' },
-          { id: 'fistic', label: '🟢 Fistic' },
-          { id: 'caju', label: '🌰 Caju' },
-          { id: 'migdale', label: '🤎 Migdale' },
           { id: 'arahide_crusta', label: '🔥 Arahide în crustă' },
           { id: 'seminte_fs', label: '🌻 Semințe floarea-soarelui' },
-          { id: 'seminte_dovleac', label: '🎃 Semințe de dovleac' },
         ]
       },
       {
         title: '🥨 Alte ronțăieli sărate',
         items: [
-          { id: 'covrigei', label: '🥨 Covrigei / Pretzels' },
+          { id: 'covrigei', label: '🥨 Covrigei' },
           { id: 'sticksuri', label: '🥖 Sticksuri' },
           { id: 'popcorn', label: '🍿 Popcorn' },
           { id: 'pufuleti', label: '💛 Pufuleți' },
@@ -730,7 +728,6 @@
           { id: 'napolitane', label: '🧇 Napolitane' },
           { id: 'biscuiti_dulci', label: '🍪 Biscuiți dulci' },
           { id: 'jeleuri', label: '🐻 Jeleuri' },
-          { id: 'bomboane', label: '🍬 Bomboane / Rafaello' },
         ]
       }
     ];
@@ -753,14 +750,12 @@
           { id: 'pulpe_inferioare', label: '🍗 Pulpe inferioare (ciocănele)' },
           { id: 'pulpe_intregi', label: '🍗 Pulpe întregi' },
           { id: 'frigarui', label: '🍢 Frigărui (pui / porc)' },
-          { id: 'burgeri', label: '🍔 Carne de burger' },
         ]
       },
       {
         title: '🍟 Garnituri, salate & legume',
         items: [
           { id: 'cartofi_prajiti', label: '🍟 Cartofi prăjiți congelați' },
-          { id: 'cartofi_jar', label: '🥔 Cartofi la jar / în folie' },
           { id: 'salata_varza', label: '🥬 Salată de varză' },
           { id: 'rosii', label: '🍅 Roșii' },
           { id: 'castraveti_proaspeti', label: '🥒 Castraveți proaspeți' },
@@ -777,14 +772,12 @@
         title: '🥖 Pâine, sosuri & brânză',
         items: [
           { id: 'paine_lipii', label: '🥖 Pâine / Lipii' },
-          { id: 'chifle_burger', label: '🍔 Chifle de burger' },
           { id: 'mustar', label: '🟡 Muștar (clasic / iute)' },
           { id: 'ketchup', label: '🍅 Ketchup' },
           { id: 'maioneza', label: '🥚 Maioneză' },
           { id: 'mujdei_usturoi', label: '🧄 Mujdei / Sos de usturoi' },
           { id: 'sos_bbq', label: '🔥 Sos BBQ' },
-          { id: 'telemea_cascaval', label: '🧀 Telemea / Cașcaval' },
-          { id: 'carbuni_gratar', label: '🪨 Cărbuni & aprindere grătar' },
+          { id: 'telemea_cascaval', label: '🧀 Branza / Cașcaval' },
         ]
       }
     ];
@@ -795,9 +788,6 @@
         items: [
           { id: 'sirop_blue_curacao', label: '🔵 Blue Curaçao' },
           { id: 'sirop_grenadine', label: '🔴 Grenadine' },
-          { id: 'sirop_zmeura', label: '🍓 Sirop de zmeură' },
-          { id: 'sirop_soc', label: '🌼 Sirop de soc' },
-          { id: 'sirop_menta', label: '🌿 Sirop de mentă' },
         ]
       },
       {
@@ -806,19 +796,14 @@
           { id: 'extra_lime', label: '🍈 Lime' },
           { id: 'extra_lamai', label: '🍋 Lămâi' },
           { id: 'extra_gheata', label: '🧊 Gheață' },
-          { id: 'extra_menta', label: '🌿 Mentă proaspătă' },
-          { id: 'extra_sare', label: '🧂 Sare (pt tequila)' },
-          { id: 'extra_zahar_brun', label: '🟤 Zahăr brun' },
         ]
       },
       {
         title: '☕ Pentru băuturi calde',
         items: [
           { id: 'extra_scortisoara', label: '🪵 Scorțișoară' },
-          { id: 'extra_cuisoare', label: '✨ Cuișoare' },
-          { id: 'extra_miere', label: '🍯 Miere' },
           { id: 'extra_frisca', label: '🍦 Frișcă' },
-          { id: 'extra_marshmallow', label: '☁️ Marshmallow' },
+          { id: 'extra_marshmallow', label: '☁️ Bezele' },
         ]
       },
       {
@@ -878,17 +863,11 @@
     }
 
     function bindStaticInputs() {
-      const nameInput = document.getElementById('user-name');
-      nameInput.addEventListener('input', (e) => {
+      const nameSelect = document.getElementById('user-name');
+      nameSelect.addEventListener('change', (e) => {
         state.name = e.target.value;
         if (state.name.trim() !== '') {
           document.getElementById('name-error').classList.add('hidden');
-        }
-      });
-      nameInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && currentStep === 1) {
-          e.preventDefault();
-          nextStep();
         }
       });
 
@@ -1168,7 +1147,7 @@
       if (state.name.trim() === '') {
         document.getElementById('name-error').classList.remove('hidden');
         document.getElementById('user-name').focus();
-        showToast('⚠️', 'Scrie numele tău ca să continuăm!');
+        showToast('⚠️', 'Alege numele tău din listă ca să continuăm!');
         return false;
       }
       return true;
