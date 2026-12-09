@@ -803,7 +803,7 @@
         items: [
           { id: 'extra_scortisoara', label: '🪵 Scorțișoară' },
           { id: 'extra_frisca', label: '🍦 Frișcă' },
-          { id: 'extra_marshmallow', label: '☁️ Bezele' },
+          { id: 'extra_marshmallow', label: '☁️ Bezea' },
         ]
       },
       {
@@ -835,6 +835,7 @@
 
     // ==================== APPLICATION STATE ====================
     let currentStep = 1;
+    const formStartTime = Date.now();
     const state = {
       name: '',
       alcohol: {}, // { [id]: { selected: boolean, brand: string } }
@@ -1283,16 +1284,16 @@
         : '<span class="text-slate-400 italic">Nimic selectat</span>';
     }
 
-    // ==================== SUBMIT TO GOOGLE SHEETS ====================
+    // ==================== GOOGLE SHEETS PAYLOAD & SUBMISSION ====================
     function toCleanLower(str) {
       return (str || '').toString().trim().toLowerCase();
     }
 
-    function stripLeadingEmoji(label) {
-      return label.replace(/^[^\w\săâîșțĂÂÎȘȚ]+\s*/, '').trim();
+    function stripLeadingEmoji(str) {
+      return (str || '').replace(/^[\p{Emoji}\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u, '').trim();
     }
 
-    // Detectează tipul dispozitivului și browserul (ex: "iphone (safari)", "android (chrome)")
+    // Detectează tipul dispozitivului, rezoluția și sursa (ex: "iphone (whatsapp) • 393x852")
     function getDeviceInfo() {
       const ua = navigator.userAgent || '';
       let os = 'necunoscut';
@@ -1304,12 +1305,30 @@
       else if (/Linux/i.test(ua)) os = 'linux';
 
       let browser = 'browser';
-      if (/CriOS|Chrome/i.test(ua) && !/Edg/i.test(ua)) browser = 'chrome';
+      if (/WhatsApp/i.test(ua)) browser = 'whatsapp';
+      else if (/CriOS|Chrome/i.test(ua) && !/Edg/i.test(ua)) browser = 'chrome';
       else if (/Safari/i.test(ua) && !/Chrome|CriOS/i.test(ua)) browser = 'safari';
       else if (/Firefox|FxiOS/i.test(ua)) browser = 'firefox';
       else if (/Edg/i.test(ua)) browser = 'edge';
 
-      return `${os} (${browser})`;
+      const screenRes = `${window.screen.width}x${window.screen.height}`;
+      return `${os} (${browser}) • ${screenRes}`;
+    }
+
+    // Generează și păstrează un ID unic per browser/telefon (rezistă la schimbarea Wi-Fi / 4G)
+    function getOrCreateDeviceId() {
+      const key = 'revelion_device_id';
+      let id = '';
+      try {
+        id = localStorage.getItem(key) || '';
+        if (!id) {
+          id = 'dev-' + Math.random().toString(36).substring(2, 8);
+          localStorage.setItem(key, id);
+        }
+      } catch (e) {
+        id = 'incognito';
+      }
+      return id;
     }
 
     // Obține IP-ul public cu timeout scurt (ca să nu blocheze trimiterea dacă e blocat de ad-blocker)
@@ -1330,6 +1349,8 @@
     async function buildSheetPayload() {
       const ipAddress = await getPublicIP();
       const deviceInfo = getDeviceInfo();
+      const deviceId = getOrCreateDeviceId();
+      const durataSecunde = Math.max(1, Math.round((Date.now() - formStartTime) / 1000));
 
       const alcool = [];
       ALL_ALCOHOL_ITEMS.forEach((d) => {
@@ -1365,6 +1386,8 @@
         nume: toCleanLower(state.name),
         ip: ipAddress,
         dispozitiv: deviceInfo,
+        deviceId: deviceId,
+        durataSecunde: durataSecunde,
         alcool: alcool,
         altAlcool: altAlcool,
         nonAlcool: nonAlcool,
